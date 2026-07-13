@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+  <title>Shoshana Kurland – Project 2</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link href="//fonts.googleapis.com/css?family=Raleway:400,300,600" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../css/normalize.css">
+  <link rel="stylesheet" href="../../css/skeleton.css">
+  <link rel="stylesheet" href="../../css/custom.css">
+
+  <style>
+    .exercise-row {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      margin-bottom: 40px;
+    }
+
+    .exercise-thumb {
+      flex: 0 0 auto;
+      max-width: 320px;
+    }
+
+    .exercise-thumb img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .exercise-text {
+      flex: 1;
+    }
+
+    .artist-block p {
+      margin-bottom: 10px;
+    }
+
+    .artist-block a {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .phase1-block {
+      margin-bottom: 60px;
+    }
+
+    canvas {
+      border-radius: 6px;
+    }
+  </style>
+
+</head>
+
+<body>
+
+<nav class="navbar">
+  <div class="container nav_pad">
+    <ul>
+      <li><a href="../../index.html">Home</a></li>
+      <li><a href="../project1/index.html">Project 1</a></li>
+      <li><a href="../project2/index.html">Project 2</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container">
+
+  <h2>Project 2</h2>
+
+  <!-- EXERCISE 3 -->
+  <h3>Exercise 3 — Underwater Creatures</h3>
+  <div class="exercise-row">
+    <div class="exercise-thumb">
+      <a href="ex3/ex3.html">
+        <img src="../../images/ex3_thumb.png" alt="Exercise 3 thumbnail">
+      </a>
+    </div>
+    <div class="exercise-text">
+      <div class="artist-block">
+        <p><strong>Artist Statement (Draft):</strong><br>
+          This exercise explores generative movement, underwater motion, and expressive character
+          design.
+        </p>
+
+        <a href="ex3/ex3.html" target="_blank">▶ Run Exercise 3</a>
+        <a href="../../p5_code/project2/ex3/sketch.js" target="_blank">📄 See Code (sketch.js)</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXERCISE 4 -->
+  <h3>Exercise 4 — SK_Fish Swarm</h3>
+  <div class="exercise-row">
+    <div class="exercise-thumb">
+      <a href="ex4/ex4.html">
+        <img src="../../images/ex4_thumb.png" alt="Exercise 4 thumbnail">
+      </a>
+    </div>
+    <div class="exercise-text">
+      <div class="artist-block">
+        <p><strong>Artist Statement (Draft):</strong><br>
+          This exercise focuses on swarm behavior, flocking logic, and coordinated group motion.
+        </p>
+
+        <a href="ex4/ex4.html" target="_blank">▶ Run Exercise 4</a>
+        <a href="../../p5_code/project2/ex4/sketch.js" target="_blank">📄 See Code (sketch.js)</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 1 — ALGORITHM EXPLORATION -->
+  <h3>Phase 1 — Algorithm Exploration</h3>
+  <div class="artist-block phase1-block">
+    <p>
+      For Project 2, I explored several different algorithmic approaches before deciding on my final system.
+      I started with Perlin noise drift, which gave me soft, organic motion but no real group
+      behavior. Everything looked like independent particles floating around, so I knew I needed something
+      more structured.
+    </p>
+    <p>
+      Next, I experimented with a leader‑following system, where one fish moves in an S‑curve
+      and the others follow its direction. This created a much more cohesive school, but the motion still felt
+      too uniform. The fish weren’t reacting to each other, only to the leader.
+    </p>
+    <p>
+      Finally, I implemented alignment, inspired by Craig Reynolds’ Boids model. This allowed
+      each fish to adjust its direction based on nearby neighbors. Once I combined alignment with the leader’s
+      S‑curve motion, the school developed the natural “ribbon” shape I wanted. This algorithm produced the most
+      believable and visually interesting behavior, so it became the foundation of my final project.
+    </p>
+  </div>
+
+  <!-- PHASE 1 IMAGES -->
+  <div class="exercise-row">
+    <div class="exercise-thumb">
+      <img src="../../images/perlin.png" alt="Phase 1 – Perlin Noise Drift">
+    </div>
+    <div class="exercise-text">
+      <p><strong>Perlin Noise Drift (early test):</strong><br>
+        Screenshot from my first experiment using Perlin noise to create soft drifting motion.
+      </p>
+    </div>
+  </div>
+
+  <div class="exercise-row">
+    <div class="exercise-thumb">
+      <img src="../../images/leader.png" alt="Phase 1 – Leader-following S-curve">
+    </div>
+    <div class="exercise-text">
+      <p><strong>Leader‑Following S‑Curve (early test):</strong><br>
+        Screenshot for my second experiment where a single leader fish moves in an S‑curve.
+      </p>
+    </div>
+  </div>
+
+  <div class="exercise-row">
+    <div class="exercise-thumb">
+      <img src="../../images/alignment.png" alt="Phase 1 – Alignment Boids-style">
+    </div>
+    <div class="exercise-text">
+      <p><strong>Alignment (Boids‑style) (early test):</strong><br>
+        Screenshot for my third experiment using alignment behavior.
+      </p>
+    </div>
+  </div>
+
+  <!-- PHASE 2 — VIDEO TEST -->
+  <h3>Phase 2 — Video Test</h3>
+  <div class="artist-block">
+    <p>
+      For my in‑class video test, I used the leader‑following S‑curve algorithm. This version of the project
+      focuses on the leader’s sinusoidal motion and the basic directional following behavior of the fish. I chose this algorithm for the test because it demonstrates the core movement system I planned to build on for the final version. The goal of this phase was not aesthetics, but simply proving that I could generate a timelapse‑style video and export it as an H.264 file.
+    </p>
+  </div>
+
+  <div class="artist-block">
+    <p><strong>Phase 2 Test Video:</strong></p>
+    <video width="100%" controls>
+      <source src="videos/leadervid.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+
+  <!-- Two screenshots side-by-side -->
+  <div class="exercise-row">
+    <div class="exercise-thumb">
+      <img src="../../images/vidtestpic1.png" alt="Phase 2 test video still 1">
+    </div>
+    <div class="exercise-thumb">
+      <img src="../../images/vidtestpic2.png" alt="Phase 2 test video still 2">
+    </div>
+  </div>
+
+  <!-- FINAL PROJECT -->
+  <h3>Final Project — Algo‑mation</h3>
+
+  <div class="artist-block">
+    <p><strong>Artist Statement — Final Timelapse Algomation:</strong><br>
+     For my final Project 2 animation, I refined the earlier leader‑based schooling system and focused on improving both clarity and visual style. The core behavior still uses a leader S‑curve algorithm combined with lightweight neighbor‑alignment, but I adjusted the steering forces so the fish follow the leader and each other in a more natural, less rigid formation. I also reduced the amount of coral and kelp so the environment supports the animation without distracting from the school.
+
+<p>At night, the fish gain a soft glow effect for aesthetic contrast, and the behavior shifts into a playful mode where the entire school gathers at the center of the canvas and vibrates. This section is intentionally less realistic than the daytime motion, but it adds personality and contrast to the overall piece.</p>
+
+<p>I used Microsoft Copilot extensively throughout the project — for writing the code, debugging unstable behaviors, and iterating quickly through different versions of the movement logic. I still made the design decisions and tuned the system myself, but the AI assistance allowed me to test ideas faster and understand how small algorithmic changes affected the emergent motion.
+
+Overall, this project taught me how visual clarity, environmental density, and steering rules all interact in an algorithmic animation, and how adjusting even a single force can reshape the entire behavior of a system.</p>
+    </p>
+  </div>
+
+  <div class="artist-block">
+    <p><strong>Final Project Video:</strong></p>
+    <video width="100%" controls>
+      <source src="../../images/finalvid.mp4" type="video/mp4">
+    </video>
+  </div>
+
+ <!-- Two screenshots side-by-side -->
+  <div class="exercise-row">
+    <div class="exercise-thumb">
+      <img src="../../images/finalpic1.png" alt="Phase 2 test video still 1">
+    </div>
+    <div class="exercise-thumb">
+      <img src="../../images/finalpic2.png" alt="Phase 2 test video still 2">
+    </div>
+  </div>
+  <!-- AI DETAILS -->
+  <h3>AI Details</h3>
+  <p>
+    This project was created using a combination of my own coding knowledge and Microsoft Copilot.
+  </p>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.min.js"></script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+

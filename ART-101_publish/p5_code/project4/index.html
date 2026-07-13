@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="utf-8">
+  <title>Project 4 — Interactive Aquarium</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link href="//fonts.googleapis.com/css?family=Raleway:400,300,600" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../css/normalize.css">
+  <link rel="stylesheet" href="../../css/skeleton.css">
+  <link rel="stylesheet" href="../../css/custom.css">
+
+  <style>
+    #sketch-holder {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 20px;
+      position: relative;
+    }
+
+    .song-button.selected {
+      outline: 2px solid white;
+      border-radius: 12px;
+    }
+
+    #control-toggle {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 20;
+      cursor: pointer;
+    }
+
+    #control-panel {
+      position: absolute;
+      top: 60px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+      background: rgba(255,255,255,0.85);
+      padding: 20px;
+      border-radius: 12px;
+      display: none;
+    }
+
+    #control-panel.open {
+      display: block;
+    }
+  </style>
+
+</head>
+
+<body class="project4">
+
+  <div id="control-toggle">✕</div>
+
+  <div id="control-panel">
+    <h3>Soundscape Controls</h3>
+
+    <button class="control-btn" id="btn-morning">Morning Tunes</button>
+    <button class="control-btn" id="btn-night">Night Tunes</button>
+
+    <div id="submenu" style="display:none;"></div>
+  </div>
+
+  <nav class="navbar">
+    <div class="container nav_pad">
+      <ul>
+        <li><a href="../../index.html">Home</a></li>
+        <li><a href="../project1/index.html">Project 1</a></li>
+        <li><a href="../project2/index.html">Project 2</a></li>
+        <li><a href="../project3/index.html">Project 3</a></li>
+        <li><a href="../project4/index.html">Project 4</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div id="sketch-holder"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/addons/p5.sound.min.js"></script>
+
+  <script>
+    const toggleBtn = document.getElementById("control-toggle");
+    const panel = document.getElementById("control-panel");
+    const submenu = document.getElementById("submenu");
+
+    toggleBtn.onclick = () => {
+      panel.classList.toggle("open");
+    };
+
+    function clearSongSelections() {
+      document.querySelectorAll(".song-button").forEach(btn => {
+        btn.classList.remove("selected");
+      });
+    }
+
+    function revertToBaseMode() {
+      if (window.currentMode === "day") {
+        window.topCol = color(120,210,215);
+        window.bottomCol = color(30,100,140);
+      } else {
+        window.topCol = color(60,140,150);
+        window.bottomCol = color(20,60,90);
+      }
+    }
+
+    document.getElementById("btn-morning").onclick = () => {
+      setDayMode();
+      submenu.style.display = "block";
+
+      submenu.innerHTML = `
+        <h3>Morning Tunes</h3>
+
+        <button class="control-btn song-button" data-song="sunlight"
+          onclick="selectDaySong('sunlight'); markSelected(this);">Sunlit Shoal</button>
+
+        <button class="control-btn song-button" data-song="tideGlass"
+          onclick="selectDaySong('tideGlass'); markSelected(this);">Tide Glass Chorus</button>
+
+        <button class="control-btn song-button" data-song="coralDawn"
+          onclick="selectDaySong('coralDawn'); markSelected(this);">Coral Dawn Resonance</button>
+
+        <button class="control-btn" onclick="clearSongSelections(); revertToBaseMode();">
+          Deselect Song
+        </button>
+
+        <label>
+          <input type="checkbox" id="choirToggleDay">
+          Choir Mode
+        </label>
+      `;
+
+      setTimeout(() => {
+        document.getElementById("choirToggleDay").onchange = e => {
+          setChoirFromUI(e.target.checked);
+        };
+      }, 20);
+    };
+
+    document.getElementById("btn-night").onclick = () => {
+      setNightMode();
+      submenu.style.display = "block";
+
+      submenu.innerHTML = `
+        <h3>Night Tunes</h3>
+
+        <button class="control-btn song-button" data-song="moonCurrent"
+          onclick="selectNightSong('moonCurrent'); markSelected(this);">Moon Current Lullaby</button>
+
+        <button class="control-btn song-button" data-song="deepSea"
+          onclick="selectNightSong('deepSea'); markSelected(this);">Deep Sea Dreamwave</button>
+
+        <button class="control-btn song-button" data-song="kelpNocturne"
+          onclick="selectNightSong('kelpNocturne'); markSelected(this);">Kelp Forest Nocturne</button>
+
+        <button class="control-btn" onclick="clearSongSelections(); revertToBaseMode();">
+          Deselect Song
+        </button>
+
+        <label>
+          <input type="checkbox" id="choirToggleNight">
+          Choir Mode
+        </label>
+      `;
+
+      setTimeout(() => {
+        document.getElementById("choirToggleNight").onchange = e => {
+          setChoirFromUI(e.target.checked);
+        };
+      }, 20);
+    };
+
+    function markSelected(btn) {
+      clearSongSelections();
+      btn.classList.add("selected");
+    }
+  </script>
+
+  <script src="sketch.js"></script>
+
+  <section id="documentation" class="container" style="margin-top:60px;">
+    <h2>Project 4 — Final Documentation</h2>
+
+    <h3>Artist Statement</h3>
+    <p>
+      My final project, Interactive Aquarium, is a hybrid interface that merges
+      naturalistic underwater motion with musical interaction.
+    </p>
+
+    <h3>Elevator Pitch</h3>
+    <p>
+      An interactive underwater world where sea creatures become musical instruments.
+    </p>
+
+    <h3>Mood Board</h3>
+    <div class="exercise-row">
+      <div class="exercise-thumb">
+        <img class="moodboard-img" src="../../images/moodboard.png" alt="Moodboard">
+      </div>
+    </div>
+
+    <h3>Technical Requirements</h3>
+    <ul>
+      <p>My assignment contains the following:</p>
+      <li>Multiple states: day, night, choir mode, dreamy swim.</li>
+      <li>Mouse-driven navigation.</li>
+      <li>3+ bitmap images.</li>
+      <li>3+ sounds.</li>
+      <li>Uses p5.js, p5.sound, custom logic.</li>
+    </ul>
+
+    <h3>Final Reflection</h3>
+    <p>
+      In building this project, I relied heavily on the p5.js and p5.sound libraries to structure both the visual simulation and the interactive audio behaviors. p5.js handled all rendering and animation: functions like setup() and draw() established the core loop, while lerpColor(), map(), and dist() powered the gradient transitions, creature movement, and hover‑based interactions. For the swarm behaviors, I used custom functions such as updateFish(), followLeader(), and applyWiggle(), each responsible for a different aspect of motion logic. On the audio side, p5.sound enabled the dynamic soundscape; I used loadSound() to bring in each ambient track, setVolume() and pan() to shape the spatial feel, and custom handlers like selectDaySong(), selectNightSong(), and setChoirFromUI() to switch between musical states. The UI behaviors—mode switching, song selection, and choir toggles—were driven by DOM functions such as document.getElementById(), onclick handlers, and class‑based state changes. Together, these libraries and functions allowed me to merge animation, sound, and interface logic into a cohesive interactive environment.
+    </p>
+    <p>I did extensive user testing and extensive generation using Microsoft Copilot for my project to look and function the way I wanted it to. I has to specify every little detail such as the button logic, (if I press daytime mode the daytime options show up), or I had to design extra functions such as adding the option to unclick a song choice so the sketch returns back to default daytime or nightime mode in which the imported music plays. </p>
+    <p>In choir mode on the other hand, I selected individual notes for each song for each mode and when the user hovers over the octopus, seahorse, sea anenome, or the fish swarm, one of each of the four notes plays. In choir mode, a code-generated song plays which utilizes these four notes. I chose the notes using my music education snd based on how I associate the notes with each gradient in daytime or nighttime mode.</p>
+    <p>Some things I'd improve are making the "deselect song" button work, (it doesn't work yet), and I'd add a less tacky glow around the sea critters for nighttime mode. I'd also import more ambient music to play for each song mode and add that third option to each song. I'll be making those changes with pleasure for my portfolio and for fun.</p>
+  </section>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

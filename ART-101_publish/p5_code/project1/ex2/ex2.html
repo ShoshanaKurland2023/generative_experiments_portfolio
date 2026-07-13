@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Exercise 2 – Global Control with Images & Fonts</title>
+
+  <link href="//fonts.googleapis.com/css?family=Raleway:400,300,600" rel="stylesheet">
+
+  <!-- Correct CSS paths (match Exercise 1) -->
+  <link rel="stylesheet" href="../../../css/normalize.css">
+  <link rel="stylesheet" href="../../../css/skeleton.css">
+  <link rel="stylesheet" href="../../../css/custom.css">
+
+  <!-- p5.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.min.js"></script>
+
+  <style>
+    body {
+      background-color: #fbe7ef;
+      font-family: "Raleway", sans-serif;
+      color: #660055;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul {
+      list-style: none;
+      padding-left: 20px;
+    }
+
+    nav ul li {
+      display: inline-block;
+      margin-right: 15px;
+    }
+
+    nav a {
+      color: #660055;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: #f00;
+    }
+
+    .container {
+      padding: 40px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    #sketch-holder {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    canvas {
+      display: inline-block;
+      max-width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <div class="container nav_pad">
+    <ul>
+      <li><a href="../../../index.html">Main</a></li>
+      <li><a href="../index.html">Project 1</a></li>
+      <li><a href="../../project2/index.html">Project 2</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container">
+
+  <h3>Exercise 2 — Global Control with Images & Fonts</h3>
+
+  <p>
+    This sketch demonstrates global variables, custom functions, images, fonts, boolean logic, and event handling. I made a picture game based on Tic-Tac-Toe which utilized images, colors, and themes inspired by the beach portrait. To generate this game, lots of extensive user-testing was required to control both gameplay and user-experience. Each click triggers a function that places an image and checks the board's state, allowing the game to respond in real time. When a player completes three in a row, a message appears, and as additional rows are formed, the feedback evolves with phrases like "you did it again", eventually ending with "game over". These functions make the rules of the game visible and intuitive, turning code into a form of communication that guides the player while maintaining a playful, engaging interaction.
+  </p>
+
+  <div id="sketch-holder"></div>
+
+</div>
+
+<script src="sketch.js"></script>
+
+</body>
+</html>
+
+
+
+
+
+
